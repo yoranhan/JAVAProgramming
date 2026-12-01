@@ -1,10 +1,10 @@
 // JAVA 프로그래밍 - https://codereading101.github.io/JAVA/
 // 소스파일 - https://github.com/CodeReading101/JAVA/blob/main/src/move/ObjectByKey.java
 
-// [수정 내역] 수업 원본(src/move/ObjectByKey.java)에서 package 줄 한 줄만 바꿨다.
-//  - 칵테일 바에서는 손님(Customer)이 이 클래스를 상속받아 x, y 위치와 move( 가로, 세로 ) 이동을 그대로 쓴다.
-//    (이동 허용 범위 maxX 를 "앉을 자리"로 정해 두면, 걸어오다가 그 자리에서 저절로 멈춘다)
-//  - 방향키 처리(keyPressed/keyReleased)는 손님에게 필요 없어서 쓰지 않지만 원본 그대로 두었다.
+// [수정 내역] 수업 원본(src/move/ObjectByKey.java)에서 package 줄 한 줄만 바꿈
+//  - 칵테일 바에서는 손님(Customer)이 이 클래스를 상속받아 x, y 위치와 move( 가로, 세로 ) 이동을 그대로 씀
+//    (이동 허용 범위 maxX 를 "앉을 자리"로 정해 두면, 걸어오다가 그 자리에서 저절로 멈춤)
+//  - 방향키 처리(keyPressed/keyReleased)는 손님에게 필요 없어서 쓰지 않지만 원본 그대로 둠
 
 package cocktailbar;   // 이 파일이 cocktailbar 패키지에 속한다는 선언
 
