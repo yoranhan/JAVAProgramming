@@ -1,0 +1,71 @@
+==================================================================
+ 수업 자료(소스코드) 원본 대비 수정표
+==================================================================
+ 원본 저장소 : https://github.com/CodeReading101/JAVA
+ 계산 방법 : 원본 파일의 (빈 줄 제외) 줄 중에서 바뀌거나 지워진 줄의 비율.
+            새로 "덧붙인" 줄은 수정에 넣지 않았다. (원본 줄은 그대로 두고 아래/사이에 추가)
+
+ [원본을 고쳐 쓴 파일]
+  CocktailBarGameMain.java
+     원본 : Chapter15/BulletDodgeGameMain.java
+     역할 : 메인 : 경로/크기 정하고 프레임에 패널 끼워 실행
+     원본 20줄 중 수정/삭제 7줄 = 35.0%   (원본 줄 13줄은 그대로)
+        - import move.*;
+        - public class BulletDodgeGameMain
+        - final String imagePath = "C:\\Users\\user\\Downloads\\JAVA-main\\src\\move\\image\\";
+        - final int WIDTH = 600;
+        - final int HEIGHT= 300;
+        - BulletDodgePanel panel = new BulletDodgePanel( new CollidableObject( imagePath+"character.png", WIDTH-CollidableObject.IMGSIZE, HEIGHT/2, WIDTH, HEIGHT ), imagePath+"bullet.png" );
+        - JFrame frame = new JFrame ( "총알 피하기 게임" );
+
+  cocktailbar/ViewPanel.java
+     원본 : src/move/ViewPanel.java
+     역할 : 모든 화면(7개)의 부모 패널 : 타이머로 update + repaint 반복
+     원본 39줄 중 수정/삭제 5줄 = 12.8%   (원본 줄 34줄은 그대로)
+        - package move;
+        - setPreferredSize( new Dimension( character.backgroundWidth(), character.backgroundHeight() ) );
+        - timer = new Timer( 100, new ActionListener() {
+        - character.move();
+        - character.paint( g );
+
+  cocktailbar/ObjectByKey.java
+     원본 : src/move/ObjectByKey.java
+     역할 : 움직이는 그림 객체 -> 손님(Customer)이 상속
+     원본 89줄 중 수정/삭제 1줄 = 1.1%   (원본 줄 88줄은 그대로)
+        - package move;
+
+  cocktailbar/SaveFile.java
+     원본 : Chapter17/GameRankingFile.java
+     역할 : 파일 한 줄씩 읽기/정렬 후 쓰기 -> 게임 저장 파일
+     원본 55줄 중 수정/삭제 15줄 = 27.3%   (원본 줄 40줄은 그대로)
+        - public class GameRankingFile
+        - public static void main( String[] args ) throws IOException {
+        - Scanner scan = new Scanner( System.in );
+        - // 게임 아이디와 스코어를 입력받기
+        - System.out.print( "게임 아이디를 입력하세요: " );
+        - record[0] = scan.next();
+        - System.out.print( "게임 스코어를 입력하세요: " );
+        - record[1] = scan.next();
+        - records.add( record );
+        - System.out.print( "게임 순위 파일 이름을 입력하세요: " );
+        - String filename = "";
+        - filename = scan.next();
+        - // 게임 스코어를 기준으로 정렬 업데이트
+        - return Integer.parseInt( o2[1] ) - Integer.parseInt( o1[1] );
+        - scan.close();
+
+  ※ 메인은 원본이 20줄뿐이라, 클래스 이름 / 그림 경로 / 화면 크기 / 창 제목처럼 꼭 바꿔야 하는
+    7줄만으로도 비율이 35% 가 된다. 나머지 원본 줄(프레임 만들기, 패널 끼우기, pack, setVisible)은 그대로다.
+
+ [원본 클래스를 상속해서 쓰는 곳]  (원본은 그대로, 덧붙이기만 함)
+  ViewPanel 을 상속 : TitlePanel, ProloguePanel, NamePanel, BarPanel, MakePanel, ShopPanel, EndingPanel
+                     (수업의 BombDodgePanel 이 ViewPanel 을 상속하던 것과 같은 방식)
+  ObjectByKey 를 상속 : Customer (원본의 x, y, move( 가로, 세로 ), 이동 허용 범위를 그대로 사용)
+                     (수업의 CollidableObject 가 ObjectByKey 를 상속하던 것과 같은 방식)
+
+ [원본 없이 새로 만든 파일]  게임 규칙과 연출이라 맞는 원본이 없는 것들
+  흐름      : Game (화면 7개를 CardLayout 으로 전환 - 수업 QuestionPanel 의 cards.show 방식)
+  데이터    : GameData, Ingredient, Glass, Recipe, Reaction, Upgrade, Mix, Order, HeroineStory
+  화면 연출 : TitlePanel, ProloguePanel, NamePanel, BarPanel, MakePanel, ShopPanel, EndingPanel
+              (모두 ViewPanel 상속), UI, DialogueBox, ChoiceBox, TransitionPane
+  테스트    : CheatMenu (` 키 : 엔딩 바로 보기, 돈 +100,000원)
