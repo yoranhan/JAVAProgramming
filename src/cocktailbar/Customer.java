@@ -9,8 +9,8 @@ import java.util.Random;   // 무작위 수(Random)
 // ===================================================================
 //  ObjectByKey 에서 물려받은 것 : x, y 위치 / minX~maxX 이동 허용 범위 / move( 가로, 세로 )
 //   -> maxX 를 "앉을 자리(640)"로 정해 두고 move( 6, 0 ) 을 반복하면,
-//      원본 move 가 x 를 maxX 에서 더 못 가게 막아 주므로 자리에 도착하면 저절로 멈춘다.
-//   -> 나갈 때는 maxX 를 화면 밖으로 넓혀서 오른쪽으로 걸어 나간다.
+//      원본 move 가 x 를 maxX 에서 더 못 가게 막아 주므로 자리에 도착하면 저절로 멈춤
+//   -> 나갈 때는 maxX 를 화면 밖으로 넓혀서 오른쪽으로 걸어 나감
 //  이 클래스에서 새로 만든 것 : 손님 종류(Type), 주문, 남은 시간, 걷기 그림/통통 튀는 연출(paint)
 public class Customer extends ObjectByKey   // 손님 클래스. ObjectByKey 를 상속해서 x, y, move() 를 그대로 물려받음
 {
