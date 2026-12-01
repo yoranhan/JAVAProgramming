@@ -1,10 +1,10 @@
 // JAVA 프로그래밍 - https://codereading101.github.io/JAVA/
 // 소스파일 - https://github.com/CodeReading101/JAVA/blob/main/src/move/ViewPanel.java
 //
-// [수정 내역] 수업 원본 ViewPanel(타이머로 update + repaint 를 반복하는 패널)을 칵테일 바의 모든 화면이 상속받는 부모로 고쳐 썼다.
+// [수정 내역] 수업 원본 ViewPanel(타이머로 update + repaint 를 반복하는 패널)을 칵테일 바의 모든 화면이 상속받는 부모로 고쳐 사용
 //  [수정] package / 화면 크기 / 타이머 간격(100ms -> 16ms) / character 가 없을 때(null) 처리
 //  [추가] 아래쪽 "추가" 표시 부분 : 화면 꽉 채우기(1280x720 을 모니터 크기로 확대), 마우스 좌표 변환, 클릭/키 전달
-//  자식 화면(TitlePanel, BarPanel ...)은 draw / update / onClick / onKey / onShow 만 채우면 된다.
+//  자식 화면(TitlePanel, BarPanel ...)은 draw / update / onClick / onKey / onShow 만 채우면 됩니다ㅏㅏㅏ
 
 package cocktailbar;   // 이 파일이 cocktailbar 패키지에 속한다는 선언
 
