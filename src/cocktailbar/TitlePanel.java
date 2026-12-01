@@ -18,7 +18,7 @@ import java.awt.image.BufferedImage;   // 그림 한 장
 //   - 주황 빛줄기도 한 장의 그림으로 미리 그려 두고, 매 프레임 투명도만 바꿈
 public class TitlePanel extends ViewPanel   // 시작 화면. ViewPanel 을 상속함
 {
-	// [이미지] texture/title/*.png  (사용자가 준 그림)
+	// [이미지] texture/title/*.png  
 	//  sign_on / sign_off : AFTER TASTE 글씨 (켜짐 / 꺼짐)
 	//  glass_on / glass_half / glass_off : 칵테일 잔 (다 켜짐 / 잔만 켜짐 / 꺼짐)
 	//  brick : 벽돌 벽
@@ -192,7 +192,7 @@ public class TitlePanel extends ViewPanel   // 시작 화면. ViewPanel 을 상�
 		int[] beamX = { 1180, 1000, 840 };                    // 빛줄기가 시작되는 위쪽 x
 		int[] beamW = { 120, 70, 50 };                        // 빛줄기 굵기
 		for ( int b = 0; b < beamX.length; b++ ) {   // 빛줄기를 하나씩
-			// 가장자리가 부드럽게 보이도록 굵기를 조금씩 늘리며 아주 옅게 여러 번 겹쳐 칠한다
+			// 가장자리가 부드럽게 보이도록 굵기를 조금씩 늘리며 아주 옅게 여러 번 겹쳐 칠함
 			for ( int layer = 0; layer < 6; layer++ ) {
 				int w = beamW[ b ] + layer * 18;   // 겹마다 18픽셀씩 굵게
 				int x0 = beamX[ b ] - w / 2;   // 왼쪽 위 시작 x
@@ -205,7 +205,7 @@ public class TitlePanel extends ViewPanel   // 시작 화면. ViewPanel 을 상�
 		}
 		g.dispose();   // 붓 정리
 
-		// [최적화] 화면에 빨리 그려지는 형식으로 바꿔 둔다 (UI.image 가 그림 파일에 해 주는 것과 같은 처리)
+		// [최적화] 화면에 빨리 그려지는 형식으로 바꿔 둠 (UI.image 가 그림 파일에 해 주는 것과 같은 처리)
 		wall = UI.toCompatible( wall );   // 벽돌 띠를 화면 형식으로 변환
 		light = UI.toCompatible( light );   // 빛 그림을 화면 형식으로 변환
 	}
