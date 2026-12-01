@@ -16,7 +16,7 @@ public class Customer extends ObjectByKey   // 손님 클래스. ObjectByKey 를
 {
 	// 손님 종류 (18장 열거형). 손님 한 명당 그림 3장 : 걷기1, 걷기2 (번갈아 보여서 뚜벅뚜벅), 정면(앉았을 때)
 	//  [이미지] texture/customer/<종류>_walk1.png / _walk2.png / _front.png  <- 손님 사진 필요 (현재 임시)
-	//  [이미지] texture/heroine/heroine_front.png (사용자가 준 그림), heroine_walk1/2.png <- 여주인공 걷는 사진 필요
+	//  [이미지] texture/heroine/heroine_front.png , heroine_walk1/2.png <- 여주인공 걷는 사진 필요
 	public enum Type   // 손님 종류 열거형 (클래스 안의 열거형)
 	{
 		OFFICE  ( "직장인", "customer/office_" ),   // 직장인 : 화면 이름, 그림 경로 앞부분
