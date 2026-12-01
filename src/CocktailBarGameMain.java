@@ -1,12 +1,11 @@
 // JAVA 프로그래밍 - https://codereading101.github.io/JAVA/
 // 소스파일 - https://github.com/CodeReading101/JAVA/blob/main/Chapter15/BulletDodgeGameMain.java
 //
-// [수정 내역] 수업 원본 BulletDodgeGameMain(이미지 경로/화면 크기 정하기 -> 프레임에 패널 끼우기 -> 실행)을
-//            칵테일 바 게임 "오늘도, 한 잔" 의 메인으로 고쳐 썼다.
+// 원본 BulletDodgeGameMain(이미지 경로/화면 크기 정하기 -> 프레임에 패널 끼우기 -> 실행)
 //  [수정] import, 클래스 이름, 이미지 경로, 화면 크기, 패널을 만드는 줄, 프레임 제목
 //  [추가] 화면 전환 효과(GlassPane), 전체 화면, panel.start()
-//  패널(Game) 안에 화면 7개가 카드처럼 들어 있고, 화면 전환/하루 진행 같은 게임 흐름도 Game 이 맡는다.
-//  ESC 를 누르면 언제든 끌 수 있다.
+//  패널(Game) 안에 화면 7개가 카드처럼 들어 있고 -> 화면 전환/하루 진행 같은 게임 흐름도 Game 이 맡음
+//  ESC 를 누르면 언제든 끌 수 있음
 
 import java.awt.*;   // Color, Rectangle, Toolkit 같은 AWT 클래스를 짧은 이름으로 쓰겠다는 선언
 import javax.swing.*;   // JFrame 같은 Swing(창) 클래스를 쓰겠다는 선언
