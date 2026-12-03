@@ -24,7 +24,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	// 바 화면 상태 : 시작 안내 / 걸어옴 / 대화 / 선택지 / 주문 / 서빙 / 반응 / 나감 / 하루 끝
 	private enum State { INTRO, WALK_IN, TALK, CHOICE, ORDER, SERVED, REACT, LEAVE, DAY_END }
 
-	// 배경 그림(bar.png) 안의 나무 간판 위치. 여기에 가게 이름을 새긴다 (참고 그림의 나무판)
+	// 배경 그림(bar.png) 안의 나무 간판 위치. 여기에 가게 이름을 새김 (참고 그림의 나무판)
 	public static final Rectangle SIGN = new Rectangle( 490, 102, 306, 60 );   // 가운데 걸린 간판 자리
 
 	private static final int MYSTERY_FROM_DAY = 4;      // 수상한(변칙) 손님은 4일차부터
@@ -66,7 +66,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	private final Random rand = new Random();   // 무작위 수 만드는 도구
 	private final Rectangle makeButton = new Rectangle( 1000, 380, 240, 58 );   // "만들러 가기" 버튼
 
-	// [영업 종료] 버튼 : 남은 손님을 돌려보내고 바로 결산으로 간다
+	// [영업 종료] 버튼 : 남은 손님을 돌려보내고 바로 결산 ~! 
 	private final Rectangle endButton = new Rectangle( 1110, 64, 150, 40 );   // "영업 종료" 버튼
 	private final ChoiceBox endChoice = new ChoiceBox();   // "영업을 마칠까요?" 선택지 창
 	private boolean askingEnd;   // 영업 종료를 묻는 중인지
@@ -77,7 +77,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	}
 
 	// ==================================================================
-	//  하루 시작 : 오늘 올 손님들을 줄 세운다
+	//  하루 시작 : 오늘 올 손님들을 줄 세우기
 	// ==================================================================
 	public void beginDay()   // 하루를 준비하는 메소드 (Game.startDay 가 부름)
 	{
@@ -92,7 +92,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 			// 수상한 손님 또는 보통 손님 4종 중 하나를 줄에 세움
 			queue.add( new Customer( mystery ? Customer.Type.MYSTERY : Customer.Type.random( rand ) ) );
 		}
-		// 여주인공 : 오는 날이면 "마지막" 손님으로 온다. 그리고 다음 방문 날(3~4일 뒤)을 정해 둔다
+		// 여주인공 : 오는 날이면 "마지막" 손님으로 온다. 그리고 다음 방문 날(3~4일 뒤)을 정해 두기
 		heroineToday = d.isHeroineDay();   // 오늘 서하가 오는 날인지
 		if ( heroineToday ) {   // 오는 날이면
 			queue.add( new Customer( Customer.Type.HEROINE ) );   // 서하를 줄 맨 뒤에 세움
@@ -170,7 +170,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 		if ( talkIndex < talk.length )   // 대사가 남았으면
 			dlg.sayLine( talk[ talkIndex ] );   // 다음 대사 보여 주기
 		else   // 다 끝났으면
-			setState( afterTalk );      // 마지막 대사는 화면에 그대로 남는다 (주문 대사 등)
+			setState( afterTalk );      // 마지막 대사는 화면에 그대로 남기기 (주문 대사 등)
 	}
 
 	// 여주인공 선택지를 골랐을 때
@@ -194,7 +194,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	}
 
 	// ==================================================================
-	//  제한 시간 : 술을 만드는 동안(제조 화면)만 흐른다. Game 이 매 프레임 불러 준다
+	//  제한 시간 : 술을 만드는 동안(제조 화면)만 작동, Game 이 매 프레임 불러 줌
 	// ==================================================================
 	public void tickPatience()   // 손님 제한 시간을 줄이는 메소드 (MakePanel.update 가 매 프레임 부름)
 	{
@@ -220,7 +220,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	}
 
 	// ==================================================================
-	//  서빙 : 제조 화면에서 다 만든 술을 받는다
+	//  서빙 : 제조 화면에서 다 만든 술을 받음
 	// ==================================================================
 	public void receiveDrink( Mix mix, Glass glass )   // 서빙받은 술을 처리하는 메소드 (Game.serve 가 부름)
 	{
@@ -271,7 +271,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 		showPopup( "♥ 호감도 " + ( delta + bonus >= 0 ? "+" : "" ) + ( delta + bonus ) + bonusText   // 호감도 알림
 		           + "    +" + UI.won( pay ), UI.PINK );   // 돈도 같이 표시
 
-		// 그녀에게 준 술을 기억해 둔다 (나중에 "그날 그 술" 을 찾는다)
+		// 그녀에게 준 술을 기억해 두고 (나중에 "그날 그 술" 을 찾기ㅣ)
 		if ( d.heroineVisit == 0 ) d.heroineFirst = madeRecipe;   // 첫 방문이면 처음 준 칵테일로 기억
 		if ( madeRecipe != null ) d.heroineLast = madeRecipe;   // 아는 칵테일이면 마지막 준 칵테일로 기억
 
@@ -302,7 +302,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	@Override
 	public void update()   // 매 프레임
 	{
-		if ( askingEnd ) return;              // "영업을 마칠까요?" 를 묻는 동안은 잠깐 멈춘다
+		if ( askingEnd ) return;              // "영업을 마칠까요?" 를 묻는 동안은 잠깐 멈춤
 		frames++;   // 상태 시간 증가
 		dlg.update();   // 대사 글자 진행
 		if ( popupFrames > 0 ) popupFrames--;   // 알림 시간 줄이기
@@ -359,16 +359,16 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	protected void draw( Graphics2D g )   // 화면 그리기
 	{
 		GameData d = game.data();   // 게임 데이터
-		// [이미지] texture/background/bar.png  (사용자가 준 가게 안 그림, 1200x600 을 1280x720 에 맞게 키움)
+		// [이미지] texture/background/bar.png  (1200x600 을 1280x720 에 맞게 키움)
 		g.drawImage( UI.image( "background/bar.png" ), 0, 0, W, H, null );   // 바 배경 그림
-		// 가운데 걸린 간판에 가게 이름 달기 (배경을 바꾸면 SIGN 위치도 간판 자리에 맞춰 주세요)
+		// 가운데 걸린 간판에 가게 이름 달기 (배경을 바꾸면 SIGN 위치도 간판 자리에 맞춰 줌)
 		UI.engrave( g, d.shopName, SIGN );   // 간판에 가게 이름 새기기
 
 		// 손님 (카운터보다 먼저 그려서 하반신이 카운터에 가려지게)
 		if ( cur != null ) cur.paint( g );   // 손님이 있으면 손님 그리기 (카운터보다 먼저 -> 하반신이 가려짐)
 
 		// [이미지] texture/background/counter.png  (bar.png 의 아래 나무 카운터만 남긴 그림, 위쪽은 투명)
-		//  [최적화] 그림의 투명한 윗부분은 건너뛰고, 실제로 색이 있는 아랫부분만 그린다 (보이는 모습은 같다)
+		//  [최적화] 그림의 투명한 윗부분은 건너뛰고, 실제로 색이 있는 아랫부분만 그림 (보이는 모습은 같다)
 		BufferedImage counter = UI.image( "background/counter.png" );   // 카운터 그림
 		if ( counterTop < 0 ) counterTop = firstOpaqueRow( counter );   // 처음 한 번만 카운터 그림이 시작되는 줄을 찾음
 		int dy = counterTop * H / counter.getHeight();   // 그 줄의 화면 y 위치
@@ -424,7 +424,7 @@ public class BarPanel extends ViewPanel   // 바(주문 받는) 화면. ViewPane
 	// ------------------------------------------------------------------
 	//  영업 종료
 	// ------------------------------------------------------------------
-	// 대화/선택지/서빙 중에는 누를 수 없다 (이야기나 돈 계산이 꼬이지 않게)
+	// 대화/선택지/서빙 중에는 누를 수 없습니ㅣㅣㅣ다ㅏㅏㅏ (이야기나 돈 계산이 꼬이지 않게)
 	private boolean canEnd()   // 지금 영업 종료를 할 수 있는지
 	{
 		return state == State.INTRO || state == State.WALK_IN || state == State.ORDER   // 대화나 선택지, 서빙 중이 아닐 때만
